@@ -2,35 +2,27 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import MesaInfoCard from "./components/MesaInfoCard";
 import MesaMapSection from "./components/MesaMapSection";
-import ResponsibilitiesSection from "./components/ResponsibilitiesSection";
 import TrainingSection from "./components/TrainingSection";
 import MotivationalSection from "./components/MotivationalSection";
 import { ChevronLeft } from "lucide-react";
+import type { UserProfile } from "../../types/user";
 
 export default function MesaMemberPage() {
-  const [userData, setUserData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const [userData] = useState<UserProfile | null>(() => {
+    const userStr = localStorage.getItem("currentUser");
+    return userStr ? (JSON.parse(userStr) as UserProfile) : null;
+  });
   const navigate = useNavigate();
 
   useEffect(() => {
-    const userStr = localStorage.getItem("currentUser");
-    if (userStr) {
-      const user = JSON.parse(userStr);
-      
-      // Verificar que el usuario sea miembro de mesa
-      if (!user.isMesaMember) {
-        navigate("/home");
-        return;
-      }
-      
-      setUserData(user);
-    } else {
+    if (!userData) {
       navigate("/onboarding");
+    } else if (!userData.isMesaMember) {
+      navigate("/home");
     }
-    setLoading(false);
-  }, [navigate]);
+  }, [navigate, userData]);
 
-  if (loading || !userData) {
+  if (!userData || !userData.isMesaMember || !userData.mesaInfo) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <p className="text-neutral-500">Cargando...</p>

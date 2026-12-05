@@ -22,6 +22,7 @@ import InfoElectoresPage from "../features/infoElectores/InfoElectoresPage";
 import AprendeHomePage from "../features/aprende/AprendeHomePage";
 import AprendeCategoriaPage from "../features/aprende/AprendeCategoriaPage";
 import VotacionLeccionesPage from "../features/aprende/VotacionLeccionesPage";
+import VotacionLeccion1Page from "../features/aprende/VotacionLeccion1Page";
 
 //Candidatos
 import ListaPartidosPage from "../features/candidatos/components/ListaPartidosPage"; 
@@ -144,6 +145,11 @@ export default function AppRouter() {
           <Route
             path="/aprende/votacion"
             element={<VotacionLeccionesPage />}
+          />
+
+          <Route
+            path="/aprende/votacion/leccion-1"
+            element={<VotacionLeccion1Page />}
           />
 
           <Route

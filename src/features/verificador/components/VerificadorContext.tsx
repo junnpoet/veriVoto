@@ -1,12 +1,6 @@
-import { createContext, useContext, useState, ReactNode } from "react";
-import { VerificacionItem, VerificacionStatus, VerificacionResultado } from "../types";
-
-interface VerificadorContextProps {
-  historial: VerificacionItem[];
-  agregarVerificacion: (texto: string, resultado: VerificacionResultado) => void;
-}
-
-const VerificadorContext = createContext<VerificadorContextProps | undefined>(undefined);
+import { useState, type ReactNode } from "react";
+import type { VerificacionItem, VerificacionStatus, VerificacionResultado } from "../types";
+import { VerificadorContext } from "./useVerificador";
 
 export function VerificadorProvider({ children }: { children: ReactNode }) {
   const [historial, setHistorial] = useState<VerificacionItem[]>([]);
@@ -30,12 +24,4 @@ export function VerificadorProvider({ children }: { children: ReactNode }) {
       {children}
     </VerificadorContext.Provider>
   );
-}
-
-export function useVerificador() {
-  const context = useContext(VerificadorContext);
-  if (!context) {
-    throw new Error("useVerificador debe usarse dentro de <VerificadorProvider>");
-  }
-  return context;
 }

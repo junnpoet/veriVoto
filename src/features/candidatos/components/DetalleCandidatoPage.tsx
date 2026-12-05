@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import partidosData from '../data/data.json';
 
 // (Las interfaces se mantienen igual que antes...)
 // --- INTERFACES (Omitidas por brevedad, pero están en el código final) ---
@@ -112,21 +113,27 @@ interface PropuestasData {
 
 export default function DetalleCandidatoPage() {
     const { partidoId, candidatoId } = useParams<{ partidoId: string; candidatoId: string }>();
+    const navigate = useNavigate();
     const [hojaDeVida, setHojaDeVida] = useState<HojaDeVidaData | null>(null);
     const [procesosElectorales, setProcesosElectorales] = useState<ProcesosElectoralesData | null>(null);
     const [propuestas, setPropuestas] = useState<PropuestasData | null>(null); // Estado para propuestas
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const [loading, setLoading] = useState(Boolean(candidatoId));
+    const [error, setError] = useState<string | null>(
+        candidatoId ? null : 'ID del candidato no proporcionado.'
+    );
+
+    const candidatoMeta = partidosData
+        .find((p) => p.id === partidoId)
+        ?.candidatos.find((c) => c.id === candidatoId);
 
     useEffect(() => {
-        // --- MAPEO DE IDs A CARPETAS DE DATOS ---
-        // Aquí se soluciona el problema. Añadiremos más candidatos aquí en el futuro.
+        const candidateFolderMap: Record<string, string> = {
+            fp_pres_1: 'keiko_fujimori',
+            fp_dip_1: 'miguel_torres_morales',
+        };
+
         const getCandidateDataFolder = (id: string) => {
-            if (id === 'fp_pres_1') {
-                return 'keiko_fujimori';
-            }
-            // Por defecto, se podría retornar el ID o un valor nulo
-            return id; 
+            return candidateFolderMap[id] ?? id;
         };
 
         const loadData = async () => {
@@ -141,7 +148,7 @@ export default function DetalleCandidatoPage() {
                 const [hvResponse, peResponse, propResponse] = await Promise.all([
                     fetch(`/candidatos/${dataFolder}/hoja_de_vida.json`),
                     fetch(`/candidatos/${dataFolder}/procesos_electorales.json`),
-                    fetch(`/candidatos/${dataFolder}/propuestas.json`) // Carga las propuestas
+                    fetch(`/candidatos/${dataFolder}/propuestas.json`)
                 ]);
 
                 if (!hvResponse.ok) throw new Error('No se encontró la hoja de vida.');
@@ -159,20 +166,17 @@ export default function DetalleCandidatoPage() {
                     setPropuestas(propData);
                 }
 
-            } catch (err: any) {
+            } catch (err: unknown) {
                 console.error("Error al cargar datos del candidato:", err);
-                setError(err.message || 'Error desconocido al cargar los datos.');
+                const message = err instanceof Error ? err.message : 'Error desconocido al cargar los datos.';
+                setError(message);
             } finally {
                 setLoading(false);
             }
         };
 
-        if (candidatoId) {
-            loadData();
-        } else {
-            setError('ID del candidato no proporcionado.');
-            setLoading(false);
-        }
+        if (!candidatoId) return;
+        loadData();
 
     }, [candidatoId]);
 
@@ -180,18 +184,23 @@ export default function DetalleCandidatoPage() {
     if (error) return <div className="p-4 text-center text-red-600">Error: {error}</div>;
     if (!hojaDeVida || !procesosElectorales) return <div className="p-4 text-center">Datos del candidato no disponibles.</div>;
     
-    const { oDatosPersonales, lExperienciaLaboral, lEduUniversitaria, lEduPosgrado, lCargoPartidario, lCargoEleccion, lInfoAdicional } = hojaDeVida.data;
+    const { oDatosPersonales } = hojaDeVida.data;
+    const fotoUrl = candidatoMeta?.foto_url || '/img/candidatos/Keiko_Fujimori_2.jpg';
 
     return (
         <div className="max-w-3xl mx-auto p-4 pb-20">
-            <Link to={`/candidatos/presidenciales/${partidoId}`} className="text-blue-600 hover:underline mb-4 block">
+            <button
+                type="button"
+                onClick={() => navigate(-1)}
+                className="text-blue-600 hover:underline mb-4 block"
+            >
                 &larr; Volver a la lista de candidatos
-            </Link>
+            </button>
 
             <div className="bg-white shadow-lg rounded-lg p-6 mb-6">
                 <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 mb-6">
                     <img
-                        src={`/img/candidatos/Keiko_Fujimori_2.jpg`} // Ruta corregida y directa
+                        src={fotoUrl}
                         alt={`${oDatosPersonales.strNombres} ${oDatosPersonales.strApellidoPaterno}`}
                         className="w-32 h-32 rounded-full object-cover border-4 border-blue-500"
                     />

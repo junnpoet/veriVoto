@@ -1,6 +1,5 @@
 import { ArrowLeft, Box, HelpCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import InfoCard from "./components/InfoCard";
 
 // Importar imágenes desde /src/assets/illustrations/
 import bicameralImg from "../../assets/illustrations/bicameralidad.jpg";

@@ -1,34 +1,27 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import HeaderChips from "./components/HeaderChips";
 import ElectionStartCard from "./components/ElectionStartCard";
 import CalendarButton from "./components/CalendarButton";
 import QuickActions from "./components/QuickActions";
 import CandidatesSection from "./components/CandidatesSection";
 import { Users, X } from "lucide-react";
+import type { UserProfile } from "../../types/user";
+
+function getStoredUser(): UserProfile | null {
+  const userStr = localStorage.getItem("currentUser");
+  return userStr ? (JSON.parse(userStr) as UserProfile) : null;
+}
 
 export default function HomePage() {
-  const [showMesaModal, setShowMesaModal] = useState(false);
-  const [userData, setUserData] = useState<any>(null);
-
-  useEffect(() => {
-    // Obtener datos del usuario
-    const userStr = localStorage.getItem("currentUser");
-    if (userStr) {
-      const user = JSON.parse(userStr);
-      setUserData(user);
-
-      // Si es miembro de mesa y no ha visto el modal en esta sesión
-      if (user.isMesaMember) {
-        const hasSeenModalThisSession = sessionStorage.getItem("hasSeenMesaModal");
-        if (!hasSeenModalThisSession) {
-          setShowMesaModal(true);
-          sessionStorage.setItem("hasSeenMesaModal", "true");
-        }
-      }
+  const [userData] = useState<UserProfile | null>(getStoredUser);
+  const [showMesaModal, setShowMesaModal] = useState(() => {
+    const user = getStoredUser();
+    if (user?.isMesaMember && !sessionStorage.getItem("hasSeenMesaModal")) {
+      sessionStorage.setItem("hasSeenMesaModal", "true");
+      return true;
     }
-  }, []);
-
-  const userName = userData?.nombre || "Usuario";
+    return false;
+  });
 
   return (
     <div className="px-4 pb-24">

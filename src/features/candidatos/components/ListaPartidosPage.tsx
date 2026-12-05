@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 // Importa el JSON directamente
 import data from '../data/data.json';
@@ -28,10 +28,9 @@ type PartidoData = Partido;
 
 export default function ListaPartidosPage() {
   const { cargo } = useParams<{ cargo: string }>();
-  const [partidos, setPartidos] = useState<PartidoData[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
 
-  useEffect(() => {
+  const partidos: PartidoData[] = useMemo(() => {
     const cargoParam = cargo?.toLowerCase() || '';
     let targetCargo = '';
 
@@ -43,15 +42,11 @@ export default function ListaPartidosPage() {
       targetCargo = cargoParam.replace(/es$/, '');
     }
 
-    // Filtra los datos directamente desde el JSON importado
-    const partidosFiltrados = data.filter(partido =>
+    return data.filter(partido =>
       partido.candidatos.some(
         (c: Candidato) => c.cargo.toLowerCase() === targetCargo
       )
     );
-
-    setPartidos(partidosFiltrados);
-
   }, [cargo]);
 
   const filteredPartidos = partidos.filter(partido => {

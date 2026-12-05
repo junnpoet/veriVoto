@@ -144,7 +144,6 @@ export default function AppGuidePage() {
     }
   };
 
-  const currentGuide = guideSlides[currentSlide];
   const isLastSlide = currentSlide === guideSlides.length - 1;
 
   return (

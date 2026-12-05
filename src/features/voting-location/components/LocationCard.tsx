@@ -1,20 +1,19 @@
 import { MapPin, Navigation } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import LocationGirl from "../../../assets/images/LocaltionGirl.png";
 import MapModal from "./MapModal";
+import type { UserProfile, VotingLocation } from "../../../types/user";
 
 export default function LocationCard() {
   const [isMapOpen, setIsMapOpen] = useState(false);
-  const [votingLocation, setVotingLocation] = useState<any>(null);
-
-  useEffect(() => {
-    // Obtener datos del usuario
+  const [votingLocation] = useState<VotingLocation | null>(() => {
     const userStr = localStorage.getItem("currentUser");
     if (userStr) {
-      const user = JSON.parse(userStr);
-      setVotingLocation(user.votingLocation);
+      const user = JSON.parse(userStr) as UserProfile;
+      return user.votingLocation;
     }
-  }, []);
+    return null;
+  });
 
   if (!votingLocation) {
     return (

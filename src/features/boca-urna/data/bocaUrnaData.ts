@@ -1,3 +1,14 @@
+import cesarAcunaImg from "../../../assets/images/candidates-2/César_Acuña_Peralta.jpg";
+import keikoFujimoriImg from "../../../assets/images/candidates-2/Keiko_Fujimori_2_(cropped).jpg";
+import barnecheaImg from "../../../assets/images/candidates-2/Barnechea.jpg";
+import lopezChauImg from "../../../assets/images/candidates-2/Alfonso_López-Chau.jpg";
+import molinelliImg from "../../../assets/images/candidates-2/120px-Fiorella_Mollinelli.jpg";
+import appLogo from "../../../assets/images/partidos/Alianza_para_el_Progreso_Peru.svg.png";
+import fpLogo from "../../../assets/images/partidos/Fe_en_el_Perú_(logo).svg.png";
+import apLogo from "../../../assets/images/partidos/Acción_Popular.png";
+import avanzaPaisLogo from "../../../assets/images/partidos/Avanza_Pais.png";
+import ahoraNacionLogo from "../../../assets/images/partidos/Ahora_Nación.jpg";
+
 export interface CandidatoBocaUrna {
   nombre: string;
   partido: string;
@@ -34,40 +45,40 @@ export const bocaUrnaData: BocaUrnaData = {
       partido: "Alianza para el Progreso",
       votos: 5234567,
       porcentaje: 28.4,
-      imagenUrl: "/src/assets/images/candidates-2/César_Acuña_Peralta.jpg",
-      partidoLogoUrl: "/src/assets/images/partidos/Alianza_para_el_Progreso_Peru.svg.png"
+      imagenUrl: cesarAcunaImg,
+      partidoLogoUrl: appLogo
     },
     {
       nombre: "Keiko Fujimori",
       partido: "Fuerza Popular",
       votos: 4789234,
       porcentaje: 25.9,
-      imagenUrl: "/src/assets/images/candidates-2/Keiko_Fujimori_2_(cropped).jpg",
-      partidoLogoUrl: "/src/assets/images/partidos/Fe_en_el_Perú_(logo).svg.png"
+      imagenUrl: keikoFujimoriImg,
+      partidoLogoUrl: fpLogo
     },
     {
       nombre: "Alfredo Barnechea",
       partido: "Acción Popular",
       votos: 3567890,
       porcentaje: 19.3,
-      imagenUrl: "/src/assets/images/candidates-2/Barnechea.jpg",
-      partidoLogoUrl: "/src/assets/images/partidos/Acción_Popular.png"
+      imagenUrl: barnecheaImg,
+      partidoLogoUrl: apLogo
     },
     {
       nombre: "Alfonso López Chau",
       partido: "Avanza País",
       votos: 2345678,
       porcentaje: 12.7,
-      imagenUrl: "/src/assets/images/candidates-2/Alfonso_López-Chau.jpg",
-      partidoLogoUrl: "/src/assets/images/partidos/Avanza_Pais.png"
+      imagenUrl: lopezChauImg,
+      partidoLogoUrl: avanzaPaisLogo
     },
     {
       nombre: "Fiorella Molinelli",
       partido: "Ahora Nación",
       votos: 1678234,
       porcentaje: 9.1,
-      imagenUrl: "/src/assets/images/candidates-2/120px-Fiorella_Mollinelli.jpg",
-      partidoLogoUrl: "/src/assets/images/partidos/Ahora_Nación.jpg"
+      imagenUrl: molinelliImg,
+      partidoLogoUrl: ahoraNacionLogo
     },
     {
       nombre: "Otros candidatos",

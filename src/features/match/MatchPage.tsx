@@ -1,4 +1,4 @@
-import { useState, useRef, useMemo } from "react";
+import { useState, useMemo } from "react";
 
 import MatchTitle from "./components/MatchTitle";
 import MatchSearchBar from "./components/MatchSearchBar";

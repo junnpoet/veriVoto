@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import AppRouter from './router/AppRouter'  // ← CORREGIDO
 import './index.css'
+import './styles/animations.css'
 import { registerSW } from 'virtual:pwa-register'
 
 // Providers

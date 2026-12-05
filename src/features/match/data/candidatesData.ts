@@ -80,7 +80,7 @@ export interface Candidate {
     "pro-tecnología",
   ];
   
-  const random = (arr: any[]) => arr[Math.floor(Math.random() * arr.length)];
+  const random = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
   const randomAge = () => 25 + Math.floor(Math.random() * 40);
   const randomAttributes = () =>
     attributesPool.sort(() => Math.random() - 0.5).slice(0, 3);

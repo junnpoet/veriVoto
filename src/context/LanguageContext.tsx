@@ -1,13 +1,5 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
-
-type Language = "es" | "en" | "qu";
-
-interface LanguageContextProps {
-  language: Language;
-  setLanguage: (lang: Language) => void;
-}
-
-const LanguageContext = createContext<LanguageContextProps | undefined>(undefined);
+import { useState, useEffect, type ReactNode } from "react";
+import { LanguageContext, type Language } from "./useLanguage";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(
@@ -23,10 +15,4 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       {children}
     </LanguageContext.Provider>
   );
-}
-
-export function useLanguage() {
-  const ctx = useContext(LanguageContext);
-  if (!ctx) throw new Error("useLanguage must be used inside LanguageProvider");
-  return ctx;
 }

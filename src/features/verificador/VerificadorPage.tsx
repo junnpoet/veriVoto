@@ -5,7 +5,7 @@ import VerificadorTextarea from "./components/VerificadorTextarea";
 import VerificarButton from "./components/VerificadorButton";
 import VerificacionesHistorial from "./components/VerificacionesHistorial";
 
-import { useVerificador } from "./components/VerificadorContext";
+import { useVerificador } from "./components/useVerificador";
 
 export default function VerificadorPage() {
   const navigate = useNavigate();

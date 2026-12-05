@@ -1,5 +1,4 @@
 // src/components/DetallePartido.tsx
-import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 // Importa el JSON directamente
 import allPartidosData from '../data/data.json';
@@ -47,43 +46,18 @@ interface PlanGobierno {
 
 export default function DetallePartido() {
   const { partidoId } = useParams<{ partidoId: string }>();
-  
-  const [partido, setPartido] = useState<Partido | null>(null);
-  // Inicializamos como vacíos porque no se cargarán de archivos externos
-  const [autoridades, setAutoridades] = useState<Autoridad[]>([]); 
-  const [plan, setPlan] = useState<PlanGobierno | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
 
-  useEffect(() => {
-    try {
-      if (!partidoId) {
-        throw new Error("ID del partido no proporcionado.");
-      }
-      setLoading(true);
-      setError(null);
-      
-      // Obtiene el partido directamente de los datos importados
-      const foundPartido = allPartidosData.find(p => p.id === partidoId);
-      if (!foundPartido) {
-        throw new Error(`Partido con ID "${partidoId}" no encontrado.`);
-      }
-      setPartido(foundPartido);
-      
-      // No intentamos cargar autoridades ni plan de gobierno por fetch aquí,
-      // ya que sabemos que esos archivos no existen o no son usados de esta forma.
-      // Los estados se quedan con sus valores iniciales ([] o null)
-      
-    } catch (e: any) {
-      setError(e);
-    } finally {
-      setLoading(false);
-    }
-  }, [partidoId]);
+  const autoridades: Autoridad[] = [];
+  const plan = null as PlanGobierno | null;
 
-  if (loading) return <div className="p-4 text-center">Cargando detalles del partido...</div>;
-  if (error) return <div className="p-4 text-center text-red-600">Error: {error.message}</div>;
-  if (!partido) return <div className="p-4 text-center">No se encontró el partido.</div>;
+  if (!partidoId) {
+    return <div className="p-4 text-center text-red-600">Error: ID del partido no proporcionado.</div>;
+  }
+
+  const partido: Partido | undefined = allPartidosData.find(p => p.id === partidoId);
+  if (!partido) {
+    return <div className="p-4 text-center text-red-600">Error: Partido con ID "{partidoId}" no encontrado.</div>;
+  }
 
   return (
     <div className="max-w-md mx-auto p-4 bg-gray-50 min-h-screen">

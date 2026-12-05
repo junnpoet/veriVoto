@@ -1,14 +1,15 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from "react-leaflet";
 import { X, Plus, Minus, Crosshair, Navigation } from "lucide-react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import type { VotingLocation } from "../../../types/user";
 
 // Fix para los iconos de Leaflet
 import icon from "leaflet/dist/images/marker-icon.png";
 import iconShadow from "leaflet/dist/images/marker-shadow.png";
 
-let DefaultIcon = L.icon({
+const DefaultIcon = L.icon({
   iconUrl: icon,
   shadowUrl: iconShadow,
   iconSize: [25, 41],
@@ -89,12 +90,15 @@ function MapController({ center, zoomDelta }: { center: [number, number] | null;
 interface MapModalProps {
   isOpen: boolean;
   onClose: () => void;
-  votingLocation: any;
+  votingLocation: VotingLocation | null;
 }
 
 export default function MapModal({ isOpen, onClose, votingLocation }: MapModalProps) {
   // Coordenadas del local de votación del usuario
-  const destination = votingLocation?.coordenadas || { lat: -12.1391, lng: -76.9956 };
+  const destination = useMemo(
+    () => votingLocation?.coordenadas || { lat: -12.1391, lng: -76.9956 },
+    [votingLocation]
+  );
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [mapCenter, setMapCenter] = useState<[number, number] | null>(null);
   const [routePath, setRoutePath] = useState<[number, number][]>([]);
@@ -172,7 +176,7 @@ export default function MapModal({ isOpen, onClose, votingLocation }: MapModalPr
         }
       );
     }
-  }, [isOpen]);
+  }, [isOpen, destination]);
 
   useEffect(() => {
     if (isOpen) {
@@ -183,7 +187,7 @@ export default function MapModal({ isOpen, onClose, votingLocation }: MapModalPr
     return () => {
       document.body.style.overflow = "unset";
     };
-  }, [isOpen]);
+  }, [isOpen, destination]);
 
   // Función para centrar en la ubicación actual
   const handleCenterLocation = () => {

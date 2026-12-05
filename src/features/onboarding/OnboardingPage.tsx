@@ -3,11 +3,12 @@ import { useNavigate } from "react-router-dom";
 import Step1Welcome from "./components/Step1Welcome";
 import Step2Preferences from "./components/Step2Preferences";
 import { CheckCircle } from "lucide-react";
+import type { UserProfile } from "../../types/user";
 
 export default function OnboardingPage() {
   const [step, setStep] = useState(1);
   const [showReturnModal, setShowReturnModal] = useState(false);
-  const [userData, setUserData] = useState<any>(null);
+  const [userData, setUserData] = useState<UserProfile | null>(null);
   const [isFirstTimeUser, setIsFirstTimeUser] = useState(false);
   const [formData, setFormData] = useState({
     dni: "",
@@ -22,7 +23,7 @@ export default function OnboardingPage() {
   });
   const navigate = useNavigate();
 
-  const handleStep1Complete = (data: { dni: string; age: string; userData: any }) => {
+  const handleStep1Complete = (data: { dni: string; age: string; userData: UserProfile }) => {
     setFormData({ ...formData, dni: data.dni, age: data.age });
     setUserData(data.userData);
 

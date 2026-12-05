@@ -1,18 +1,17 @@
 import { MapPin, Users, Info } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function QuickActions() {
   const navigate = useNavigate();
-  const [isMesaMember, setIsMesaMember] = useState(false);
-
-  useEffect(() => {
+  const [isMesaMember] = useState(() => {
     const userStr = localStorage.getItem("currentUser");
     if (userStr) {
       const user = JSON.parse(userStr);
-      setIsMesaMember(user.isMesaMember || false);
+      return Boolean(user.isMesaMember);
     }
-  }, []);
+    return false;
+  });
 
   return (
     <div className="bg-white rounded-2xl shadow-md shadow-black/5 mt-6 border border-neutral-200">

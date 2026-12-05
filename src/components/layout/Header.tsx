@@ -1,23 +1,21 @@
 import { UserCircle, Lamp, Accessibility, Info, Globe, LogOut } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useLanguage } from "../../context/LanguageContext";
+import { useLanguage } from "../../context/useLanguage";
 
 export default function Header() {
   const [showMenu, setShowMenu] = useState(false);
-  const [userName, setUserName] = useState("Usuario");
-  const menuRef = useRef<HTMLDivElement>(null);
-  const navigate = useNavigate();
-  const { language, setLanguage } = useLanguage();
-
-  // Obtener nombre del usuario
-  useEffect(() => {
+  const [userName] = useState(() => {
     const userStr = localStorage.getItem("currentUser");
     if (userStr) {
       const user = JSON.parse(userStr);
-      setUserName(`${user.nombre} ${user.apellidos}`);
+      return `${user.nombre} ${user.apellidos}`;
     }
-  }, []);
+    return "Usuario";
+  });
+  const menuRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+  const { language, setLanguage } = useLanguage();
 
   // Cerrar menú al hacer clic fuera
   useEffect(() => {

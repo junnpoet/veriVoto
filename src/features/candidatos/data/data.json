@@ -24,7 +24,7 @@
         "region": "Ancash",
         "edad": 45,
         "propuesta_principal": "Mejorar el sistema de riego.",
-        "foto_url": "/img/candidatos/luis_quispe.png",
+        "foto_url": "/img/candidatos/candidates.jpg",
         "infogob_url": "/Politico/FichaPolitico/luis-quispe-ejemplo_historial-partidario_Q43AyhFWlVg=3h"
       }
     ]
@@ -62,7 +62,7 @@
   {
     "id": "PL",
     "nombre": "Perú Libre",
-    "logo_url": "/img/partidos/pl_logo.png",
+    "logo_url": "/img/partidos/Acción_Popular.svg.png",
     "historia": "Partido de izquierda fundado por Vladimir Cerrón...",
     "ideologia": "Marxismo-Leninismo-Mariateguismo...",
     "plan_gobierno_url": "/docs/plan_pl.pdf",
@@ -74,7 +74,7 @@
         "region": "Nacional",
         "edad": 51,
         "propuesta_principal": "Cambio de Constitución.",
-        "foto_url": "/img/candidatos/senador.png",
+        "foto_url": "/img/candidatos/presidente.png",
         "infogob_url": "/Politico/FichaPolitico/candidato-senador-pl-ejemplo_historial-partidario_Q43AyhFWlVg=3h"
       }
     ]
@@ -82,7 +82,7 @@
   {
     "id": "SP",
     "nombre": "Somos Perú",
-    "logo_url": "/img/partidos/sp_logo.png",
+    "logo_url": "/img/partidos/Fuerza_popular.svg.png",
     "historia": "Partido de centro fundado por Alberto Andrade...",
     "ideologia": "Municipalismo y Descentralización...",
     "plan_gobierno_url": "/docs/plan_sp.pdf",

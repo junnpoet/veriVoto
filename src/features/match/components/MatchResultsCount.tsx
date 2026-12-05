@@ -1,6 +1,3 @@
-import { defaultChips } from "../data/chipsData";
-import { defaultAttributes } from "../data/attributesData";
-
 interface MatchResultsCountProps {
   count?: number;
   onReset?: () => void;

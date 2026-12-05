@@ -1,9 +1,10 @@
 import { useState } from "react";
 import VeriVotoBanner from "../../../assets/images/VeriVotoBanner.png";
 import usersData from "../../../data/usersData.json";
+import type { UserProfile } from "../../../types/user";
 
 interface Step1Props {
-  onComplete: (data: { dni: string; age: string; userData: any }) => void;
+  onComplete: (data: { dni: string; age: string; userData: UserProfile }) => void;
 }
 
 export default function Step1Welcome({ onComplete }: Step1Props) {

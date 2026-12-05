@@ -1,4 +1,3 @@
-import Layout from "../../components/layout/Layout";
 import ResultadoVolver from "./components/ResultadoVolver";
 import ResultadoCard from "./components/ResultadoCard";
 import { VerificacionDetalle } from "./types";
